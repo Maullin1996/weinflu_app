@@ -17,13 +17,14 @@ class WeinfluCopys {
   static const String signIn = 'Sign In';
   static const String userPsInputLabel = 'Password';
   static const String started = 'Get started';
+  static const String recenTrx = 'Recent transactions';
+  static const String recenCtr = 'Recent Categories';
 }
 
-class WeinFluErrors{
+class WeinFluErrors {
   WeinFluErrors._();
   static const String userError = 'Ingrese un usuario';
   static const String userErrorLen = 'Ingrese un usuario valido';
   static const String userPsw = 'Verifique su contraseña';
   static const String nameError = 'Ingrese nombre';
-
 }

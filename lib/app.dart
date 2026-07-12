@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:weinflu_app/config/app_routes.dart';
 import 'package:weinflu_app/models/user.dart';
+import 'package:weinflu_app/pages/all_categories.dart';
+import 'package:weinflu_app/pages/all_transaction.dart';
 import 'package:weinflu_app/pages/login_page.dart';
 import 'package:weinflu_app/pages/new_page.dart';
 import 'package:weinflu_app/pages/other_page.dart';
@@ -36,6 +38,12 @@ class WeinFluApp extends StatelessWidget {
                     OtherPage(userData: settings.arguments as User));
           case AppRoutes.register:
             return MaterialPageRoute(builder: (context) => const SignInPage());
+          case AppRoutes.allTransactions:
+            return MaterialPageRoute(
+                builder: (context) => const AllTransactions());
+          case AppRoutes.allCategories:
+            return MaterialPageRoute(
+                builder: (context) => const AllCategories());
           default:
             return MaterialPageRoute(builder: (context) => const LogInPage());
         }
