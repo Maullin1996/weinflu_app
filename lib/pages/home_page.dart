@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weinflu_app/config/app_routes.dart';
 import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/radius.dart';
 import 'package:weinflu_app/entities/card_information.dart';
@@ -39,7 +40,6 @@ class _HomePageState extends State<HomePage> {
     categorieBtnStyle = buttonStyleActive;
     recentTransactionsBtnStyle = buttonStyleInactive;
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -178,9 +178,9 @@ class MidHomePageBody extends StatelessWidget {
                       'Recent transaction',
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
+                      
                       style: TextStyle(
-                          color: WeinFluColors.brandLigthDarkColor,
-                          fontSize: 14),
+                          color: WeinFluColors.brandLigthDarkColor, fontSize: 14),
                     ),
                   )),
             ),
@@ -194,7 +194,7 @@ class BottomHomePageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: 88, child: const Placeholder());
+    return const SizedBox(height: 88, child: Placeholder());
   }
 }
 
@@ -214,7 +214,7 @@ class CategoriesWidget extends StatelessWidget {
                 color: Color.fromRGBO(53, 97, 254, 1)),
           ),
           onPressed: () {
-            print('le diste clic a view all');
+            Navigator.of(context).pushNamed(AppRoutes.newPage);
           },
         ),
         const ProductDetailCard(
@@ -288,43 +288,38 @@ class RecentTransactions extends StatelessWidget {
             ),
           );
         },
-        itemCount: 2 + 1);
+        itemCount: Transactions.transaction.length + 1);
   }
 }
 
 class CustomTransactionCard extends StatelessWidget {
   final List<CardInformation> transactionRecords;
   final DateTime date;
-  const CustomTransactionCard(
-      {super.key, required this.transactionRecords, required this.date});
+  const CustomTransactionCard({super.key, required this.transactionRecords, required this.date});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 0,
       color: WeinFluColors.brandLightColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              final CardInformation transaction = transactionRecords[index];
-              return CustomTransactionInfo(
-                date: date,
-                details: transaction,
-              );
-            },
-            separatorBuilder: (context, index) => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.0),
-                  child: Divider(
-                    color: WeinFluColors.brandSecondaryColor,
-                    thickness: 2.5,
-                  ),
-                ),
-            itemCount: transactionRecords.length),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16)
       ),
+      child: Padding(
+        padding: const EdgeInsets.all(16), 
+        child: ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            final CardInformation transaction = transactionRecords[index];
+            return CustomTransactionInfo(
+              date: date,
+              details: transaction,
+            );
+          }, 
+          separatorBuilder: (context, index) => const Padding(padding: EdgeInsets.symmetric(vertical: 8.0), child: Divider(color: WeinFluColors.brandSecondaryColor,thickness: 2.5,),), 
+          itemCount: transactionRecords.length
+          ),),
     );
   }
 }
