@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:weinflu_app/config/app_routes.dart';
+import 'package:weinflu_app/config/providers/user_provider.dart';
 
 import '../design/colors.dart';
 
@@ -33,13 +35,47 @@ class HomeAppBarTitle extends StatelessWidget {
                   Icons.notifications,
                   color: WeinFluColors.brandPrimaryColor,
                 ))),
-        ContainerHeaderIcon(
-            iconButton: IconButton(
-                onPressed: () => print('presionarion icono mas'),
-                icon: const Icon(
-                  Icons.more_vert,
-                  color: WeinFluColors.brandPrimaryColor,
-                ))),
+        Container(
+          height: 40,
+          width: 40,
+          decoration: BoxDecoration(
+              border: Border.all(color: WeinFluColors.brandLightColorBorder),
+              borderRadius: const BorderRadius.all(Radius.circular(12))),
+          child: PopupMenuButton(
+            color: WeinFluColors.brandSecondaryColor,
+            iconColor: WeinFluColors.brandPrimaryColor,
+            onSelected: (value) {
+              switch (value) {
+                case 'age':
+                  print(
+                      'su edad es de ${UserProvider.of(context).userData.age}');
+                  break;
+                case 'logout':
+                  Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+                  break;
+                default:
+              }
+            },
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(
+                    color: WeinFluColors.brandLightColorBorder)),
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                  value: 'age',
+                  child: Text(
+                    'Edad: ${UserProvider.of(context).userData.age}',
+                    style: const TextStyle(fontSize: 16),
+                  )),
+              const PopupMenuItem(
+                  value: 'logout',
+                  child: Text(
+                    'Cerrar seción',
+                    style: TextStyle(color: Colors.red, fontSize: 16),
+                  ))
+            ],
+          ),
+        ),
       ],
     );
   }

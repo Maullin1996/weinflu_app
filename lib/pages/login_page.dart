@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:weinflu_app/config/app_routes.dart';
+import 'package:weinflu_app/config/providers/user_provider.dart';
 import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/copys.dart';
 import 'package:weinflu_app/design/radius.dart';
+import 'package:weinflu_app/pages/helpers/validate_input.dart';
 
 class LogInPage extends StatefulWidget {
   const LogInPage({super.key});
@@ -55,18 +57,15 @@ class _LogInPageState extends State<LogInPage> {
                   const Text(
                     WeinfluCopys.hello,
                     style: TextStyle(
-                      color: WeinFluColors.brandPrimaryColor,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold
-                    ),
+                        color: WeinFluColors.brandPrimaryColor,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold),
                   ),
                   Container(
                     margin: const EdgeInsets.fromLTRB(16, 21, 16, 59),
                     child: const Text(
                       WeinfluCopys.lorem,
-                      style: TextStyle(
-                        fontSize: 20
-                      ),
+                      style: TextStyle(fontSize: 20),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -81,15 +80,7 @@ class _LogInPageState extends State<LogInPage> {
                             child: TextFormField(
                                 controller: userInputController,
                                 style: Theme.of(context).textTheme.labelSmall,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return WeinFluErrors.userError;
-                                  }
-                                  if (value.length >= 10) {
-                                    return WeinFluErrors.userErrorLen;
-                                  }
-                                  return null;
-                                },
+                                validator: (value) => validateInput(value),
                                 onTap: () {
                                   setState(() {
                                     userContainerDecoration =
@@ -142,7 +133,8 @@ class _LogInPageState extends State<LogInPage> {
                                 obscuringCharacter: '*',
                                 decoration: InputDecoration(
                                     border: defaultInputBorder,
-                                    label: const Text(WeinfluCopys.userPswInputLabel),
+                                    label: const Text(
+                                        WeinfluCopys.userPswInputLabel),
                                     labelStyle: defaultInputLabelTheme)),
                           ),
                           Row(
@@ -160,7 +152,8 @@ class _LogInPageState extends State<LogInPage> {
                                 checkColor: WeinFluColors.brandLightColor,
                                 activeColor: WeinFluColors.brandPrimaryColor,
                               ),
-                              const Expanded(child: Text(WeinfluCopys.rememberMe)),
+                              const Expanded(
+                                  child: Text(WeinfluCopys.rememberMe)),
                               TextButton(
                                 onPressed: () {},
                                 child: Text(
@@ -175,48 +168,55 @@ class _LogInPageState extends State<LogInPage> {
                             width: 394,
                             height: 64,
                             child: ElevatedButton(
-                              onPressed: () async{
-                                
+                              onPressed: () async {
                                 if (_formLoginKey.currentState!.validate()) {
                                   setState(() => isloading = true);
                                   FocusManager.instance.primaryFocus?.unfocus();
-                                  await Future.delayed(const Duration(seconds: 1), () {
-                                    
-                                  },);
+                                  await Future.delayed(
+                                    const Duration(seconds: 1),
+                                    () {},
+                                  );
                                   print('Todos lo campos estan ok 🤯');
                                   setState(() => isloading = false);
                                   // _formLoginKey.currentState!.save();
                                   userName = userInputController.text;
+                                  UserProvider.of(context).userData.name =
+                                      userName;
                                   Navigator.of(context).pushReplacementNamed(
                                       AppRoutes.home,
                                       arguments: userName);
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                  backgroundColor: WeinFluColors.brandPrimaryColor,
+                                  backgroundColor:
+                                      WeinFluColors.brandPrimaryColor,
                                   shape: const RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.all(WeinFluRadius.small))),
-                              child: isloading ? const Center(child: CircularProgressIndicator( color: WeinFluColors.brandSecondaryColor,)) : const Text(
-                                WeinfluCopys.logIn, 
-                                style: TextStyle(
-                                  color: WeinFluColors.brandSecondaryColor,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.bold
-                                  ),
-                        
-                                ),
+                                      borderRadius: BorderRadius.all(
+                                          WeinFluRadius.small))),
+                              child: isloading
+                                  ? const Center(
+                                      child: CircularProgressIndicator(
+                                      color: WeinFluColors.brandSecondaryColor,
+                                    ))
+                                  : const Text(
+                                      WeinfluCopys.logIn,
+                                      style: TextStyle(
+                                          color:
+                                              WeinFluColors.brandSecondaryColor,
+                                          fontSize: 28,
+                                          fontWeight: FontWeight.bold),
+                                    ),
                             ),
                           ),
                           const Row(
-                            children:  [
+                            children: [
                               Expanded(
                                   child: Divider(
                                 color: WeinFluColors.brandLightColorBorder,
                                 thickness: 1.0,
                               )),
                               Padding(
-                                padding:  EdgeInsets.symmetric(horizontal: 14.0),
+                                padding: EdgeInsets.symmetric(horizontal: 14.0),
                                 child: Text(WeinfluCopys.orContinue),
                               ),
                               Expanded(
@@ -243,7 +243,8 @@ class _LogInPageState extends State<LogInPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Image(
-                                      image: AssetImage('assets/images/google.png'),
+                                      image: AssetImage(
+                                          'assets/images/google.png'),
                                       width: 30,
                                     ),
                                     SizedBox(
@@ -254,7 +255,8 @@ class _LogInPageState extends State<LogInPage> {
                                       style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
-                                          color: WeinFluColors.brandLigthDarkColor),
+                                          color: WeinFluColors
+                                              .brandLigthDarkColor),
                                     )
                                   ],
                                 ),
@@ -270,7 +272,8 @@ class _LogInPageState extends State<LogInPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Image(
-                                      image: AssetImage('assets/images/facebook.png'),
+                                      image: AssetImage(
+                                          'assets/images/facebook.png'),
                                       width: 30,
                                     ),
                                     SizedBox(
@@ -281,7 +284,8 @@ class _LogInPageState extends State<LogInPage> {
                                       style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
-                                          color: WeinFluColors.brandLigthDarkColor),
+                                          color: WeinFluColors
+                                              .brandLigthDarkColor),
                                     )
                                   ],
                                 ),
@@ -297,8 +301,8 @@ class _LogInPageState extends State<LogInPage> {
                               const Text(WeinfluCopys.notAMember),
                               TextButton(
                                   onPressed: () {
-                                    Navigator.of(context)
-                                            .pushReplacementNamed(AppRoutes.register);
+                                    Navigator.of(context).pushReplacementNamed(
+                                        AppRoutes.register);
                                   },
                                   child: const Text(
                                     WeinfluCopys.registerNow,

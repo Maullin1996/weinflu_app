@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weinflu_app/config/app_routes.dart';
+import 'package:weinflu_app/config/providers/user_provider.dart';
 import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/copys.dart';
 import 'package:weinflu_app/widgets/custom_image_decoration.dart';
@@ -17,8 +18,10 @@ class _SignInPageState extends State<SignInPage> {
   bool isloading = false;
   final Map<String, String> _inputValues = {};
   String userName = 'userName';
-  String name = 'name';
-  var userInputController = TextEditingController();
+  String age = 'name';
+  TextEditingController userInputController = TextEditingController();
+  TextEditingController ageInputController = TextEditingController();
+
   late BoxDecoration userContainerDecoration;
   late BoxDecoration pswContainerDecoration;
   late BoxDecoration nameContainerDecoration;
@@ -62,9 +65,10 @@ class _SignInPageState extends State<SignInPage> {
                       height: 40,
                       width: 40,
                       decoration: BoxDecoration(
-                          border:
-                              Border.all(color: WeinFluColors.brandLightColorBorder),
-                          borderRadius: const BorderRadius.all(Radius.circular(12))),
+                          border: Border.all(
+                              color: WeinFluColors.brandLightColorBorder),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(12))),
                       child: IconButton(
                           onPressed: () {
                             Navigator.of(context)
@@ -95,7 +99,9 @@ class _SignInPageState extends State<SignInPage> {
                                 name: WeinfluCopys.google),
                           ),
                         ),
-                        const SizedBox(width: 12,),
+                        const SizedBox(
+                          width: 12,
+                        ),
                         Expanded(
                           child: GestureDetector(
                             child: const CustomImageDecoration(
@@ -114,7 +120,8 @@ class _SignInPageState extends State<SignInPage> {
                                   color: WeinFluColors.brandLightColorBorder,
                                   thickness: 1.0)),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 14.0),
                             child: Text('Or',
                                 style: Theme.of(context).textTheme.bodyLarge),
                           ),
@@ -134,12 +141,13 @@ class _SignInPageState extends State<SignInPage> {
                                 Container(
                                   height: 70,
                                   margin: const EdgeInsets.only(bottom: 24),
-                                  padding:
-                                      const EdgeInsets.only(left: 24, bottom: 4),
+                                  padding: const EdgeInsets.only(
+                                      left: 24, bottom: 4),
                                   decoration: userContainerDecoration,
                                   child: TextFormField(
                                     controller: userInputController,
-                                    style: Theme.of(context).textTheme.labelSmall,
+                                    style:
+                                        Theme.of(context).textTheme.labelSmall,
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
                                         return WeinFluErrors.userError;
@@ -178,15 +186,21 @@ class _SignInPageState extends State<SignInPage> {
                                 ),
                                 Container(
                                   height: 70,
-                                  padding:
-                                      const EdgeInsets.only(left: 24, bottom: 4),
+                                  padding: const EdgeInsets.only(
+                                      left: 24, bottom: 4),
                                   margin: const EdgeInsets.only(bottom: 24),
                                   decoration: nameContainerDecoration,
                                   child: TextFormField(
-                                    style: Theme.of(context).textTheme.labelSmall,
+                                    controller: ageInputController,
+                                    style:
+                                        Theme.of(context).textTheme.labelSmall,
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return WeinFluErrors.nameError;
+                                        return WeinFluErrors.ageError;
+                                      }
+                                      int age = int.tryParse(value) ?? 0;
+                                      if (age < 18) {
+                                        return WeinFluErrors.ageInvalid;
                                       }
                                       return null;
                                     },
@@ -207,12 +221,12 @@ class _SignInPageState extends State<SignInPage> {
                                       });
                                     },
                                     onSaved: (nameValue) {
-                                      _inputValues[name] = nameValue!;
+                                      _inputValues[age] = nameValue!;
                                     },
                                     decoration: InputDecoration(
                                         border: defaultInputBorder,
                                         label: Text(
-                                          WeinfluCopys.nameInputLabel,
+                                          'Age',
                                           style: defaultInputLabelTheme,
                                         )),
                                   ),
@@ -220,8 +234,8 @@ class _SignInPageState extends State<SignInPage> {
                                 Container(
                                     height: 70,
                                     margin: const EdgeInsets.only(bottom: 24),
-                                    padding:
-                                        const EdgeInsets.only(left: 24, bottom: 4),
+                                    padding: const EdgeInsets.only(
+                                        left: 24, bottom: 4),
                                     decoration: pswContainerDecoration,
                                     child: TextFormField(
                                         validator: (value) {
@@ -252,7 +266,8 @@ class _SignInPageState extends State<SignInPage> {
                                             border: defaultInputBorder,
                                             label: const Text(
                                                 WeinfluCopys.userPsInputLabel),
-                                            labelStyle: defaultInputLabelTheme))),
+                                            labelStyle:
+                                                defaultInputLabelTheme))),
                               ],
                             ))),
                     Row(
@@ -260,7 +275,8 @@ class _SignInPageState extends State<SignInPage> {
                       children: [
                         Checkbox(
                           shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.all(Radius.circular(4))),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(4))),
                           value: checkBoxState,
                           onChanged: (value) {
                             setState(() {
@@ -298,32 +314,40 @@ class _SignInPageState extends State<SignInPage> {
                         width: 398,
                         height: 64,
                         child: ElevatedButton(
-                            onPressed: () async {
-                              if (_formRegisterKey.currentState!.validate()) {
-                                setState(() => isloading = true);
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                await Future.delayed(const Duration(seconds: 1), () {
-                                    
-                                  },);
-                                print('Todos los campos estan ok 🤯');
-                                setState(() => isloading = false);
-                                userName = userInputController.text;
-                                Navigator.of(context).pushReplacementNamed(
-                                  AppRoutes.home,
-                                  arguments: userName);
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                                backgroundColor: WeinFluColors.brandPrimaryColor,
-                                shape: const RoundedRectangleBorder(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(8)))),
-                            child: isloading
-    ? const Center(child: CircularProgressIndicator(color: WeinFluColors.brandSecondaryColor))
-    : Text(
-        WeinfluCopys.started,
-        style: Theme.of(context).textTheme.displayMedium,
-      ),),
+                          onPressed: () async {
+                            if (_formRegisterKey.currentState!.validate()) {
+                              setState(() => isloading = true);
+                              FocusManager.instance.primaryFocus?.unfocus();
+                              await Future.delayed(
+                                const Duration(seconds: 1),
+                                () {},
+                              );
+                              print('Todos los campos estan ok 🤯');
+                              setState(() => isloading = false);
+                              userName = userInputController.text;
+                              final userAge =
+                                  int.tryParse(ageInputController.text) ?? 18;
+                              UserProvider.of(context).userData.name = userName;
+                              UserProvider.of(context).userData.age = userAge;
+                              Navigator.of(context)
+                                  .pushReplacementNamed(AppRoutes.home);
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: WeinFluColors.brandPrimaryColor,
+                              shape: const RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(8)))),
+                          child: isloading
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                      color: WeinFluColors.brandSecondaryColor))
+                              : Text(
+                                  WeinfluCopys.started,
+                                  style:
+                                      Theme.of(context).textTheme.displayMedium,
+                                ),
+                        ),
                       ),
                     ),
                     const Divider(

@@ -26,5 +26,6 @@ class WeinFluErrors {
   static const String userError = 'Ingrese un usuario';
   static const String userErrorLen = 'Ingrese un usuario valido';
   static const String userPsw = 'Verifique su contraseña';
-  static const String nameError = 'Ingrese nombre';
+  static const String ageError = 'Ingrese edad';
+  static const String ageInvalid = 'Debe de tener más de 18 años';
 }
