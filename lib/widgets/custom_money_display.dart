@@ -7,14 +7,13 @@ class CustomMoneyDisplay extends StatelessWidget {
   final TextStyle amountStyleSmall;
   final EdgeInsets? padding;
   final bool isTransaction;
-  const CustomMoneyDisplay({
-    super.key,
-    required this.amount,
-    required this.amountStyle,
-    required this.amountStyleSmall,
-    this.padding,
-    this.isTransaction = false
-  });
+  const CustomMoneyDisplay(
+      {super.key,
+      required this.amount,
+      required this.amountStyle,
+      required this.amountStyleSmall,
+      this.padding,
+      this.isTransaction = false});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,8 @@ class CustomMoneyDisplay extends StatelessWidget {
       children: [
         Container(
           padding: padding,
-          child: Text('\$', style: isTransaction ? amountStyle : amountStyleSmall),
+          child:
+              Text('\$', style: isTransaction ? amountStyle : amountStyleSmall),
         ),
         RichText(
             text: TextSpan(children: [
