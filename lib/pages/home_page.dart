@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weinflu_app/config/app_routes.dart';
 import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/radius.dart';
 import 'package:weinflu_app/entities/card_information.dart';
@@ -13,7 +14,8 @@ import '../widgets/product_detail.dart';
 import '../widgets/summary_card.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final String storeName;
+  const HomePage({super.key, required this.storeName});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -43,16 +45,18 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 238, 239, 243),
       appBar: AppBar(
         toolbarHeight: 97,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
                 bottomLeft: WeinFluRadius.small,
                 bottomRight: WeinFluRadius.small)),
-        backgroundColor: WeinFluColors.brandLightColor,
-        title: const Padding(
-            padding: EdgeInsets.fromLTRB(16, 45, 16, 12),
-            child: HomeAppBarTitle()),
+        title: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 45, 16, 12),
+            child: HomeAppBarTitle(
+              storeName: widget.storeName,
+            )),
       ),
       body: Column(
         children: [
@@ -87,6 +91,7 @@ class TopHomePageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return Container(
       padding: const EdgeInsets.all(16),
       width: MediaQuery.of(context).size.width,
@@ -96,7 +101,7 @@ class TopHomePageBody extends StatelessWidget {
           borderRadius: BorderRadius.only(
               bottomLeft: WeinFluRadius.small,
               bottomRight: WeinFluRadius.small)),
-      height: 389,
+      height: screenHeight * 0.42,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
             margin: const EdgeInsets.only(top: 56),
@@ -194,7 +199,7 @@ class BottomHomePageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: 88, child: const Placeholder());
+    return const SizedBox(height: 88, child: Placeholder());
   }
 }
 
@@ -203,45 +208,52 @@ class CategoriesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        TextButton(
-          style: const ButtonStyle(alignment: Alignment.centerRight),
-          child: const Text(
-            'View All',
-            style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Color.fromRGBO(53, 97, 254, 1)),
+    return SafeArea(
+      bottom: true,
+      child: ListView(
+        children: [
+          TextButton(
+            style: const ButtonStyle(alignment: Alignment.centerRight),
+            child: const Text(
+              'View All',
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  color: Color.fromRGBO(53, 97, 254, 1)),
+            ),
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.newPage);
+            },
           ),
-          onPressed: () {
-            print('le diste clic a view all');
-          },
-        ),
-        const ProductDetailCard(
-          pathToProductImage: 'assets/images/pizza.png',
-          amount: 391254.01,
-          productName: 'Food & Drink',
-          currentSells: '2250',
-          percentage: '1.8',
-          typeProductDetailCard: TypeProductDetailCard.incomes,
-        ),
-        const ProductDetailCard(
-          typeProductDetailCard: TypeProductDetailCard.incomes,
-          pathToProductImage: 'assets/images/tv.png',
-          amount: 3176254.01,
-          productName: 'Electronics',
-          currentSells: '2250',
-          percentage: '43.6',
-        ),
-        const ProductDetailCard(
-          typeProductDetailCard: TypeProductDetailCard.outcomes,
-          pathToProductImage: 'assets/images/health.png',
-          amount: 38.01,
-          productName: 'Health',
-          currentSells: '110',
-          percentage: '25.8',
-        ),
-      ],
+          const ProductDetailCard(
+            pathToProductImage: 'assets/images/pizza.png',
+            amount: 391254.01,
+            productName: 'Food & Drink',
+            currentSells: '2250',
+            percentage: '1.8',
+            typeProductDetailCard: TypeProductDetailCard.incomes,
+          ),
+          const ProductDetailCard(
+            typeProductDetailCard: TypeProductDetailCard.incomes,
+            pathToProductImage: 'assets/images/tv.png',
+            amount: 3176254.01,
+            productName: 'Electronics',
+            currentSells: '2250',
+            percentage: '43.6',
+          ),
+          const ProductDetailCard(
+            typeProductDetailCard: TypeProductDetailCard.outcomes,
+            pathToProductImage: 'assets/images/health.png',
+            amount: 38.01,
+            productName: 'Health',
+            currentSells: '110',
+            percentage: '25.8',
+          ),
+          const SizedBox(
+            height: 16,
+          )
+        ],
+      ),
     );
   }
 }
