@@ -1,12 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:weinflu_app/config/app_routes.dart';
 import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/radius.dart';
-import 'package:weinflu_app/entities/card_information.dart';
-import 'package:weinflu_app/entities/transaction_records_info.dart';
-import 'package:weinflu_app/entities/transactios.dart';
+import 'package:weinflu_app/entities/product_detail.dart';
+import 'package:weinflu_app/entities/transaction_by_day.dart';
+import 'package:weinflu_app/mock/transactios.dart';
+import 'package:weinflu_app/pages/helpers/group_transactions.dart';
 import 'package:weinflu_app/widgets/custom_money_display.dart';
-import 'package:weinflu_app/widgets/custom_transaction_info.dart';
+import 'package:weinflu_app/widgets/custom_transaction_card.dart';
 import 'package:weinflu_app/widgets/transaction_day_display.dart';
 
 import '../widgets/home_app_bar_title.dart';
@@ -22,6 +25,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  List<DayGroup> _groupedData = [];
   var buttonStyleInactive = ElevatedButton.styleFrom(
       elevation: 0,
       backgroundColor: WeinFluColors.brandLightColor,
@@ -40,12 +44,16 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     categorieBtnStyle = buttonStyleActive;
     recentTransactionsBtnStyle = buttonStyleInactive;
+    _loadTransactions();
+  }
+
+  void _loadTransactions() {
+    _groupedData = groupByDay(Transactions.transaction);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 238, 239, 243),
       appBar: AppBar(
         toolbarHeight: 97,
         shape: const RoundedRectangleBorder(
@@ -75,7 +83,9 @@ class _HomePageState extends State<HomePage> {
               setState(() {
                 categorieBtnStyle = buttonStyleInactive;
                 recentTransactionsBtnStyle = buttonStyleActive;
-                currentDetailWidget = const RecentTransactions();
+                currentDetailWidget = RecentTransactions(
+                  dayGroups: _groupedData,
+                );
               });
             },
           ),
@@ -222,7 +232,7 @@ class CategoriesWidget extends StatelessWidget {
                   color: Color.fromRGBO(53, 97, 254, 1)),
             ),
             onPressed: () {
-              Navigator.of(context).pushNamed(AppRoutes.newPage);
+              Navigator.of(context).pushNamed(AppRoutes.allCategories);
             },
           ),
           const ProductDetailCard(
@@ -259,7 +269,8 @@ class CategoriesWidget extends StatelessWidget {
 }
 
 class RecentTransactions extends StatelessWidget {
-  const RecentTransactions({super.key});
+  final List<DayGroup> dayGroups;
+  const RecentTransactions({super.key, required this.dayGroups});
 
   @override
   Widget build(BuildContext context) {
@@ -269,7 +280,9 @@ class RecentTransactions extends StatelessWidget {
             return Align(
               alignment: Alignment.centerRight,
               child: TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).pushNamed(AppRoutes.allTransactions);
+                },
                 style: const ButtonStyle(
                     padding: WidgetStatePropertyAll(EdgeInsetsGeometry.zero)),
                 child: const Text(
@@ -283,60 +296,22 @@ class RecentTransactions extends StatelessWidget {
             );
           }
 
-          final TransactionRecordsInfo transaction =
-              Transactions.transaction[index - 1];
+          final DayGroup dayGroup = dayGroups[index - 1];
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 24, right: 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TransactionDayDisplay(date: transaction.dailyTransaction),
+                TransactionDayDisplay(date: dayGroup.day),
                 Expanded(
                     child: CustomTransactionCard(
-                        transactionRecords: transaction.transactionRecords,
-                        date: transaction.dailyTransaction)),
+                  dayGroup: dayGroup,
+                ))
               ],
             ),
           );
         },
-        itemCount: 2 + 1);
-  }
-}
-
-class CustomTransactionCard extends StatelessWidget {
-  final List<CardInformation> transactionRecords;
-  final DateTime date;
-  const CustomTransactionCard(
-      {super.key, required this.transactionRecords, required this.date});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      color: WeinFluColors.brandLightColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              final CardInformation transaction = transactionRecords[index];
-              return CustomTransactionInfo(
-                date: date,
-                details: transaction,
-              );
-            },
-            separatorBuilder: (context, index) => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.0),
-                  child: Divider(
-                    color: WeinFluColors.brandSecondaryColor,
-                    thickness: 2.5,
-                  ),
-                ),
-            itemCount: transactionRecords.length),
-      ),
-    );
+        itemCount: math.min(dayGroups.length, 2) + 1);
   }
 }

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weinflu_app/design/colors.dart';
+import 'package:weinflu_app/entities/product_detail.dart';
 import 'package:weinflu_app/widgets/custom_money_display.dart';
-
-enum TypeProductDetailCard { incomes, outcomes }
 
 class ProductDetailCard extends StatelessWidget {
   final String pathToProductImage;
@@ -95,7 +94,7 @@ class ProductDetailCard extends StatelessWidget {
                     ),
                   ),
                   CustomMoneyDisplay(
-                    padding: const EdgeInsets.only(top:4, right: 2),
+                    padding: const EdgeInsets.only(top: 4, right: 2),
                     amount: amount,
                     amountStyle: const TextStyle(
                         color: WeinFluColors.brandPrimaryColor,

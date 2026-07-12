@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:weinflu_app/config/app_routes.dart';
 import 'package:weinflu_app/models/user.dart';
-import 'package:weinflu_app/models/weincoder.dart';
 
 class OtherPage extends StatelessWidget {
   final User userData;
