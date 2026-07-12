@@ -10,12 +10,16 @@ class OtherPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New Page'),),
+      appBar: AppBar(
+        title: const Text('New Page'),
+      ),
       body: Center(
         child: TextButton(
           child: const Text('Hola todo anda bien esto es otra página'),
-          onPressed: () => Navigator.of(context).pushNamed(AppRoutes.weincoderPage, arguments: Weincoder(name: 'Mauricio Llanos', movie: 'El señor de los anillos')),
-          ),
+          onPressed: () {
+            //Navigator.of(context).pushNamed(AppRoutes.weincoderPage, arguments: Weincoder(name: 'Mauricio Llanos', movie: 'El señor de los anillos'));
+          },
+        ),
       ),
     );
   }

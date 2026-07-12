@@ -14,7 +14,8 @@ import '../widgets/product_detail.dart';
 import '../widgets/summary_card.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final String storeName;
+  const HomePage({super.key, required this.storeName});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -40,19 +41,22 @@ class _HomePageState extends State<HomePage> {
     categorieBtnStyle = buttonStyleActive;
     recentTransactionsBtnStyle = buttonStyleInactive;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 238, 239, 243),
       appBar: AppBar(
         toolbarHeight: 97,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
                 bottomLeft: WeinFluRadius.small,
                 bottomRight: WeinFluRadius.small)),
-        backgroundColor: WeinFluColors.brandLightColor,
-        title: const Padding(
-            padding: EdgeInsets.fromLTRB(16, 45, 16, 12),
-            child: HomeAppBarTitle()),
+        title: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 45, 16, 12),
+            child: HomeAppBarTitle(
+              storeName: widget.storeName,
+            )),
       ),
       body: Column(
         children: [
@@ -87,6 +91,7 @@ class TopHomePageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return Container(
       padding: const EdgeInsets.all(16),
       width: MediaQuery.of(context).size.width,
@@ -96,7 +101,7 @@ class TopHomePageBody extends StatelessWidget {
           borderRadius: BorderRadius.only(
               bottomLeft: WeinFluRadius.small,
               bottomRight: WeinFluRadius.small)),
-      height: 389,
+      height: screenHeight * 0.42,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
             margin: const EdgeInsets.only(top: 56),
@@ -178,9 +183,9 @@ class MidHomePageBody extends StatelessWidget {
                       'Recent transaction',
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
-                      
                       style: TextStyle(
-                          color: WeinFluColors.brandLigthDarkColor, fontSize: 14),
+                          color: WeinFluColors.brandLigthDarkColor,
+                          fontSize: 14),
                     ),
                   )),
             ),
@@ -203,45 +208,52 @@ class CategoriesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        TextButton(
-          style: const ButtonStyle(alignment: Alignment.centerRight),
-          child: const Text(
-            'View All',
-            style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Color.fromRGBO(53, 97, 254, 1)),
+    return SafeArea(
+      bottom: true,
+      child: ListView(
+        children: [
+          TextButton(
+            style: const ButtonStyle(alignment: Alignment.centerRight),
+            child: const Text(
+              'View All',
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  color: Color.fromRGBO(53, 97, 254, 1)),
+            ),
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.newPage);
+            },
           ),
-          onPressed: () {
-            Navigator.of(context).pushNamed(AppRoutes.newPage);
-          },
-        ),
-        const ProductDetailCard(
-          pathToProductImage: 'assets/images/pizza.png',
-          amount: 391254.01,
-          productName: 'Food & Drink',
-          currentSells: '2250',
-          percentage: '1.8',
-          typeProductDetailCard: TypeProductDetailCard.incomes,
-        ),
-        const ProductDetailCard(
-          typeProductDetailCard: TypeProductDetailCard.incomes,
-          pathToProductImage: 'assets/images/tv.png',
-          amount: 3176254.01,
-          productName: 'Electronics',
-          currentSells: '2250',
-          percentage: '43.6',
-        ),
-        const ProductDetailCard(
-          typeProductDetailCard: TypeProductDetailCard.outcomes,
-          pathToProductImage: 'assets/images/health.png',
-          amount: 38.01,
-          productName: 'Health',
-          currentSells: '110',
-          percentage: '25.8',
-        ),
-      ],
+          const ProductDetailCard(
+            pathToProductImage: 'assets/images/pizza.png',
+            amount: 391254.01,
+            productName: 'Food & Drink',
+            currentSells: '2250',
+            percentage: '1.8',
+            typeProductDetailCard: TypeProductDetailCard.incomes,
+          ),
+          const ProductDetailCard(
+            typeProductDetailCard: TypeProductDetailCard.incomes,
+            pathToProductImage: 'assets/images/tv.png',
+            amount: 3176254.01,
+            productName: 'Electronics',
+            currentSells: '2250',
+            percentage: '43.6',
+          ),
+          const ProductDetailCard(
+            typeProductDetailCard: TypeProductDetailCard.outcomes,
+            pathToProductImage: 'assets/images/health.png',
+            amount: 38.01,
+            productName: 'Health',
+            currentSells: '110',
+            percentage: '25.8',
+          ),
+          const SizedBox(
+            height: 16,
+          )
+        ],
+      ),
     );
   }
 }
@@ -288,38 +300,43 @@ class RecentTransactions extends StatelessWidget {
             ),
           );
         },
-        itemCount: Transactions.transaction.length + 1);
+        itemCount: 2 + 1);
   }
 }
 
 class CustomTransactionCard extends StatelessWidget {
   final List<CardInformation> transactionRecords;
   final DateTime date;
-  const CustomTransactionCard({super.key, required this.transactionRecords, required this.date});
+  const CustomTransactionCard(
+      {super.key, required this.transactionRecords, required this.date});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 0,
       color: WeinFluColors.brandLightColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16)
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.all(16), 
+        padding: const EdgeInsets.all(16),
         child: ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            final CardInformation transaction = transactionRecords[index];
-            return CustomTransactionInfo(
-              date: date,
-              details: transaction,
-            );
-          }, 
-          separatorBuilder: (context, index) => const Padding(padding: EdgeInsets.symmetric(vertical: 8.0), child: Divider(color: WeinFluColors.brandSecondaryColor,thickness: 2.5,),), 
-          itemCount: transactionRecords.length
-          ),),
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) {
+              final CardInformation transaction = transactionRecords[index];
+              return CustomTransactionInfo(
+                date: date,
+                details: transaction,
+              );
+            },
+            separatorBuilder: (context, index) => const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8.0),
+                  child: Divider(
+                    color: WeinFluColors.brandSecondaryColor,
+                    thickness: 2.5,
+                  ),
+                ),
+            itemCount: transactionRecords.length),
+      ),
     );
   }
 }
