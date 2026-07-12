@@ -28,7 +28,7 @@ class SummaryCard extends StatelessWidget {
         color: WeinFluColors.brandOnErrorColor);
     //
     return Container(
-      height: 92,
+      height: 102,
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
@@ -58,7 +58,7 @@ class SummaryCard extends StatelessWidget {
           margin: const EdgeInsets.only(right: 16),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             CustomMoneyDisplay(
-              padding: const EdgeInsets.only(top: 2, right: 5),
+                padding: const EdgeInsets.only(top: 2, right: 5),
                 amount: amount,
                 amountStyle: Theme.of(context).textTheme.displayMedium!,
                 amountStyleSmall: Theme.of(context).textTheme.displaySmall!),

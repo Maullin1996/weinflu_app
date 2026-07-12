@@ -115,11 +115,12 @@ class ProductDetailCard extends StatelessWidget {
               right: 16,
             ),
             height: 19,
-            width: 55,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(19)),
                 color: currentBgPercentageColor),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 currentIcon,

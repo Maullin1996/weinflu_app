@@ -7,8 +7,8 @@ import 'package:weinflu_app/design/colors.dart';
 import 'package:weinflu_app/design/radius.dart';
 import 'package:weinflu_app/entities/product_detail.dart';
 import 'package:weinflu_app/entities/transaction_by_day.dart';
-import 'package:weinflu_app/mock/transactios.dart';
 import 'package:weinflu_app/pages/helpers/group_transactions.dart';
+import 'package:weinflu_app/mock/transactios.dart';
 import 'package:weinflu_app/widgets/custom_money_display.dart';
 import 'package:weinflu_app/widgets/custom_transaction_card.dart';
 import 'package:weinflu_app/widgets/transaction_day_display.dart';
@@ -101,7 +101,6 @@ class TopHomePageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
     return Container(
       padding: const EdgeInsets.all(16),
       width: MediaQuery.of(context).size.width,
@@ -111,36 +110,38 @@ class TopHomePageBody extends StatelessWidget {
           borderRadius: BorderRadius.only(
               bottomLeft: WeinFluRadius.small,
               bottomRight: WeinFluRadius.small)),
-      height: screenHeight * 0.42,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-            margin: const EdgeInsets.only(top: 56),
-            child: Text(
-              'Your Budget',
-              style: Theme.of(context).textTheme.displaySmall,
-            )),
-        CustomMoneyDisplay(
-          amount: 2868000.12,
-          padding: const EdgeInsets.only(top: 8, right: 4),
-          amountStyle: Theme.of(context).textTheme.displayLarge!,
-          amountStyleSmall: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: WeinFluColors.brandLightColor),
-        ),
-        SummaryCard(
-          typeSummaryCard: TypeSummaryCard.incomes,
-          amount: 700000,
-          period: 'From January 1 to January 31',
-          action: () => print('incomes'),
-        ),
-        SummaryCard(
-          typeSummaryCard: TypeSummaryCard.spending,
-          amount: 90000,
-          period: 'From January 1 to January 31',
-          action: () => print('spending'),
-        ),
-      ]),
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+                margin: const EdgeInsets.only(top: 56),
+                child: Text(
+                  'Your Budget',
+                  style: Theme.of(context).textTheme.displaySmall,
+                )),
+            CustomMoneyDisplay(
+              amount: 2868000.12,
+              padding: const EdgeInsets.only(top: 8, right: 4),
+              amountStyle: Theme.of(context).textTheme.displayLarge!,
+              amountStyleSmall: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: WeinFluColors.brandLightColor),
+            ),
+            SummaryCard(
+              typeSummaryCard: TypeSummaryCard.incomes,
+              amount: 700000,
+              period: 'From January 1 to January 31',
+              action: () => print('incomes'),
+            ),
+            SummaryCard(
+              typeSummaryCard: TypeSummaryCard.spending,
+              amount: 90000,
+              period: 'From January 1 to January 31',
+              action: () => print('spending'),
+            ),
+          ]),
     );
   }
 }
@@ -173,6 +174,7 @@ class MidHomePageBody extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             ElevatedButton(
+                key: const Key('categories-button'),
                 style: categorieBtnStyle,
                 onPressed: categoriesBtnAction,
                 child: const Padding(
@@ -185,6 +187,7 @@ class MidHomePageBody extends StatelessWidget {
                 )),
             Expanded(
               child: ElevatedButton(
+                  key: const Key('recent-transactions-button'),
                   style: recentTransactionsBtnStyle,
                   onPressed: recentBtnAction,
                   child: const Padding(
